@@ -1,0 +1,13 @@
+# Local stand-ins for the Azure services: Postgres (Azure Database for PostgreSQL)
+# and Jaeger (any OTLP backend; Application Insights in Azure).
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: assurance
+      POSTGRES_PASSWORD: assurance
+      POSTGRES_DB: assurance
+    ports: ["5432:5432"]
+  jaeger:
+    image: jaegertracing/jaeger:2.5.0
+    ports: ["16686:16686", "4318:4318"]

@@ -1,0 +1,35 @@
+[project]
+name = "assurance-platform"
+version = "0.2.0"
+description = "Multi-agent access assurance: supervisor + specialist agents on LangGraph and Claude"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.14",
+    "langgraph>=1.2",
+    "langgraph-checkpoint-postgres>=3.2",
+    "psycopg[binary,pool]>=3.2",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.6",
+    "opentelemetry-sdk>=1.30",
+    "opentelemetry-exporter-otlp-proto-http>=1.30",
+]
+
+[project.optional-dependencies]
+azure = ["azure-monitor-opentelemetry-exporter>=1.0.0b50"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.scripts]
+assurance-demo = "assurance.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/assurance"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests/assurance"]
+pythonpath = ["src"]  # don't depend on the editable-install .pth (iCloud marks it hidden; Python skips it)
